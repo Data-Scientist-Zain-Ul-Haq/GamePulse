@@ -1,4 +1,4 @@
-# GamePulse v2 – Esports Data Warehouse (Group 09)
+# GamePulse – Esports Data Warehouse
 
 ![GamePulse: match data flows from four games through Python and the SQL Server warehouse into Power BI](Screenshots/00_banner.jpg)
 
