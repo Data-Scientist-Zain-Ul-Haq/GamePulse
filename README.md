@@ -1,10 +1,41 @@
 # GamePulse v2 – Esports Data Warehouse (Group 09)
 
+![GamePulse: match data flows from four games through Python and the SQL Server warehouse into Power BI](Screenshots/00_banner.jpg)
+
 PandaScore API → Python (extract, clean) → SQL Server (staging → warehouse → reporting views → data marts) → Power BI.
 Scope: Counter-Strike 2, Dota 2, League of Legends and Valorant, **matches from 2025-01-01 to today**,
 plus a snapshot of upcoming and running matches.
 
 Full report: `Documentation\GamePulse_Final_Report.pdf` (Word version in the same folder).
+
+## Dashboards
+
+| | |
+|---|---|
+| **1. Overview**<br>![Overview dashboard](Screenshots/01_overview.jpg) | **2. Competition**<br>![Competition dashboard](Screenshots/02_competition.jpg) |
+| **3. Team performance**<br>![Team performance dashboard](Screenshots/03_team_performance.jpg) | **4. Time and region**<br>![Time and region dashboard](Screenshots/04_time_and_region.jpg) |
+| **5. Upcoming**<br>![Upcoming dashboard](Screenshots/05_upcoming.jpg) | **6. Data quality**<br>![Data quality dashboard](Screenshots/06_data_quality.jpg) |
+| **7. OLAP: competition**<br>![OLAP competition dashboard](Screenshots/07_olap_competition.jpg) | **8. OLAP: teams**<br>![OLAP teams dashboard](Screenshots/08_olap_teams.jpg) |
+
+**Filter and drill-down**
+
+| Filter: Valorant only | Drill-down: 2026 into quarters | Drill-down: tier S into leagues |
+|---|---|---|
+| ![Overview filtered to Valorant](Screenshots/09_filter_valorant.jpg) | ![2026 opened into quarters](Screenshots/10_drill_down_quarters.jpg) | ![Tier S opened into its leagues](Screenshots/11_drill_down_leagues.jpg) |
+
+## Data model
+
+Three fact tables share six dimensions (fact constellation).
+
+![Data model with three fact tables and six dimensions](Screenshots/13_data_model.png)
+
+The full pipeline, step by step: [architecture diagram](Screenshots/12_architecture.png)
+
+## Tests
+
+`12_test_suite.sql` runs 46 checks on the finished warehouse. All 46 pass.
+
+![Test suite result in SSMS: 46 tests, 46 passed, 0 failed](Screenshots/14_test_results.png)
 
 ## Folder map
 
@@ -45,6 +76,7 @@ Game Pulse v2/
 │  ├─ GamePulse_Final_Report.docx / .pdf    final project report
 │  └─ GamePulse_Documentation.docx / .pdf   technical documentation
 ├─ Presentations/        the slide deck (PowerPoint)
+├─ Screenshots/          dashboards, diagrams and test results shown in this README
 ├─ analysis_results.txt, result_07.txt, result_08.txt   saved output of scripts 06, 07, 08
 └─ Data/
    ├─ Raw/past/<game>/page_0001.json ...   one file per API page

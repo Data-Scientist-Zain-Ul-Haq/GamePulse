@@ -11,3 +11,6 @@ Data/
 Documentation/GamePulse_Presentation_Prep.pdf
 Documentation/GamePulse_Viva_Prep.pdf
 Presentations/GamePulse Presentation Final.pptx
+
+# videos are too large for the repository
+*.mp4
