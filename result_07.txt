@@ -1,0 +1,39 @@
+============================================================
+RUNNING: 07_elite_team_ranking.sql
+============================================================
+   game      rank_no  team_name            sa_matches  wins  losses  draws  win_rate_pct  map_difference
+   --------  -------  -------------------  ----------  ----  ------  -----  ------------  --------------
+   CS2       1        Vitality             160         128   32      0      80.0          178           
+   CS2       2        Spirit               145         107   38      0      73.8          124           
+   CS2       3        MOUZ                 165         107   58      0      64.8          81            
+   CS2       4        FURIA                180         116   64      0      64.4          87            
+   CS2       5        Team Falcons         152         96    56      0      63.2          58            
+   Dota 2    1        PARIVISION           242         155   69      18     64.0          162           
+   Dota 2    2        Team Yandex          174         109   54      11     62.6          90            
+   Dota 2    3        Team Spirit          248         154   82      12     62.1          124           
+   Dota 2    4        Tundra Esports       225         137   77      11     60.9          95            
+   Dota 2    5        Team Falcons         236         142   77      17     60.2          91            
+   LoL       1        Gen.G                110         91    19      0      82.7          134           
+   LoL       2        Bilibili Gaming      139         102   37      0      73.4          124           
+   LoL       3        Karmine Corp         105         72    33      0      68.6          64            
+   LoL       4        Hanwha Life Esports  113         77    36      0      68.1          76            
+   LoL       5        LOS                  37          25    12      0      67.6          20            
+   Valorant  1        Paper Rex            36          24    12      0      66.7          16            
+   Valorant  2        G2 Esports           86          57    29      0      66.3          61            
+   Valorant  3        NRG                  76          49    27      0      64.5          34            
+   Valorant  4        Fnatic               64          41    23      0      64.1          27            
+   Valorant  5        100 Thieves          60          38    22      0      63.3          27            
+
+   game      year  team_name    sa_matches  win_rate_pct
+   --------  ----  -----------  ----------  ------------
+   CS2       2025  Vitality     82          84.1        
+   CS2       2026  Vitality     78          75.6        
+   Dota 2    2025  Team Spirit  122         67.2        
+   Dota 2    2026  Team Yandex  121         67.8        
+   LoL       2025  Gen.G        57          86.0        
+   LoL       2026  Gen.G        53          79.2        
+   Valorant  2025  G2 Esports   40          72.5        
+   Valorant  2026  100 Thieves  39          74.4        
+
+07_elite_team_ranking.sql finished OK
+

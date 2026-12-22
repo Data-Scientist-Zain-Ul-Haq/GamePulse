@@ -1,0 +1,297 @@
+// GamePulse - all DAX measures used in GamePulse.pbix (already inside the file).
+// Kept here for documentation and the viva. Format: Table[Measure] = expression
+
+// ===== Fact_Match =====
+Fact_Match[Total Matches] =
+    COUNTROWS ( Fact_Match )
+    // format: #,0
+
+Fact_Match[Completed Matches] =
+    CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[is_completed] = 1 )
+    // format: #,0
+
+Fact_Match[Canceled Matches] =
+    CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[status_group] = "Canceled" )
+    // format: #,0
+
+Fact_Match[Upcoming Matches] =
+    CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[status_group] IN { "Upcoming", "Running" } )
+    // format: #,0
+
+Fact_Match[Overdue Matches] =
+    CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[status_group] = "Overdue" )
+    // format: #,0
+
+Fact_Match[Cancel Rate] =
+    DIVIDE ( [Canceled Matches], [Completed Matches] + [Canceled Matches] )
+    // format: 0.0%
+
+Fact_Match[Draws] =
+    CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[is_draw] = 1 )
+    // format: #,0
+
+Fact_Match[Draw Rate] =
+    DIVIDE ( [Draws], [Completed Matches] )
+    // format: 0.0%
+
+Fact_Match[Forfeits] =
+    CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[is_forfeit] = 1 )
+    // format: #,0
+
+Fact_Match[Other Cancellations] =
+    [Canceled Matches] - [Forfeits]
+    // format: #,0
+
+Fact_Match[Forfeit Share of Cancellations] =
+    DIVIDE ( [Forfeits], [Canceled Matches] )
+    // format: 0.0%
+
+Fact_Match[Avg Match Duration (min)] =
+    CALCULATE ( AVERAGE ( Fact_Match[duration_minutes] ), Fact_Match[is_completed] = 1 )
+    // format: #,0
+
+Fact_Match[Tournaments] =
+    DISTINCTCOUNT ( Fact_Match[tournament_key] )
+    // format: #,0
+
+Fact_Match[Leagues] =
+    DISTINCTCOUNT ( Fact_Match[league_key] )
+    // format: #,0
+
+Fact_Match[Series] =
+    DISTINCTCOUNT ( Fact_Match[series_key] )
+    // format: #,0
+
+Fact_Match[Flagged Matches] =
+    CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[has_dq_flag] = 1 )
+    // format: #,0
+
+Fact_Match[Flagged %] =
+    DIVIDE ( [Flagged Matches], [Total Matches] )
+    // format: 0.0%
+
+Fact_Match[Clean Matches %] =
+    1 - [Flagged %]
+    // format: 0.0%
+
+Fact_Match[Scores Removed (canceled 0-0)] =
+    CALCULATE ( COUNTROWS ( Fact_Match ), CONTAINSSTRING ( Fact_Match[dq_flag], "scores_ignored" ) )
+    // format: #,0
+
+Fact_Match[TBD Opponent (future)] =
+    CALCULATE ( COUNTROWS ( Fact_Match ), CONTAINSSTRING ( Fact_Match[dq_flag], "tbd_opponent" ) )
+    // format: #,0
+
+Fact_Match[Missing Opponent (past)] =
+    CALCULATE ( COUNTROWS ( Fact_Match ), CONTAINSSTRING ( Fact_Match[dq_flag], "missing_opponent" ) )
+    // format: #,0
+
+Fact_Match[Possible Duplicates] =
+    CALCULATE ( COUNTROWS ( Fact_Match ), CONTAINSSTRING ( Fact_Match[dq_flag], "possible_duplicate" ) )
+    // format: #,0
+
+Fact_Match[Winner Not In Match] =
+    CALCULATE ( COUNTROWS ( Fact_Match ), CONTAINSSTRING ( Fact_Match[dq_flag], "winner_not_in_teams" ) )
+    // format: #,0
+
+Fact_Match[Completed 2025 (to 14 Dec)] =
+    CALCULATE ( [Completed Matches], REMOVEFILTERS ( Dim_Date ), DATESBETWEEN ( Dim_Date[full_date], DATE ( 2025, 1, 1 ), DATE ( 2025, 12, 14 ) ) )
+    // format: #,0
+
+Fact_Match[Completed 2026 (to 14 Dec)] =
+    CALCULATE ( [Completed Matches], REMOVEFILTERS ( Dim_Date ), DATESBETWEEN ( Dim_Date[full_date], DATE ( 2026, 1, 1 ), DATE ( 2026, 12, 14 ) ) )
+    // format: #,0
+
+Fact_Match[2026 vs 2025 %] =
+    DIVIDE ( [Completed 2026 (to 14 Dec)] - [Completed 2025 (to 14 Dec)], [Completed 2025 (to 14 Dec)] )
+    // format: +0.0%;-0.0%;0.0%
+
+// ===== Mart_MatchSummary =====
+Mart_MatchSummary[Mart Matches] =
+    SUM ( Mart_MatchSummary[total_matches] )
+    // format: #,0
+
+Mart_MatchSummary[Mart Completed] =
+    SUM ( Mart_MatchSummary[completed_matches] )
+    // format: #,0
+
+Mart_MatchSummary[Mart Canceled] =
+    SUM ( Mart_MatchSummary[canceled_matches] )
+    // format: #,0
+
+Mart_MatchSummary[Mart Cancel Rate] =
+    DIVIDE ( [Mart Canceled], [Mart Completed] + [Mart Canceled] )
+    // format: 0.0%
+
+Mart_MatchSummary[Mart Maps per Match] =
+    DIVIDE ( SUM ( Mart_MatchSummary[games_played] ), [Mart Completed] )
+    // format: 0.00
+
+Mart_MatchSummary[Mart Avg Duration (min)] =
+    DIVIDE ( SUM ( Mart_MatchSummary[duration_sum_min] ), SUM ( Mart_MatchSummary[duration_count] ) )
+    // format: #,0
+
+Mart_MatchSummary[Share of Parent (competition)] =
+    VAR CurrentValue = [Mart Completed] VAR ParentValue = SWITCH ( TRUE (), ISINSCOPE ( Dim_Tournament[tournament_name] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Tournament[tournament_name] ) ), ISINSCOPE ( Dim_Tournament[series_name] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Tournament[series_name], Dim_Tournament[tournament_name] ) ), ISINSCOPE ( Dim_Tournament[league_name] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Tournament[league_name], Dim_Tournament[series_name], Dim_Tournament[tournament_name] ) ), ISINSCOPE ( Dim_Tournament[tier] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Tournament[tier], Dim_Tournament[tier_sort], Dim_Tournament[league_name], Dim_Tournament[series_name], Dim_Tournament[tournament_name] ) ) ) RETURN DIVIDE ( CurrentValue, ParentValue )
+    // format: 0.0%
+
+Mart_MatchSummary[Share of Parent (period)] =
+    VAR CurrentValue = [Mart Completed] VAR ParentValue = SWITCH ( TRUE (), ISINSCOPE ( Dim_Date[full_date] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Date[full_date] ) ), ISINSCOPE ( Dim_Date[month_short] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Date[month_short], Dim_Date[calendar_month] ) ), ISINSCOPE ( Dim_Date[quarter_label] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Date[quarter_label], Dim_Date[month_short], Dim_Date[calendar_month] ) ), ISINSCOPE ( Dim_Date[calendar_year] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Date ) ) ) RETURN DIVIDE ( CurrentValue, ParentValue )
+    // format: 0.0%
+
+Mart_MatchSummary[Share of Grand Total] =
+    DIVIDE ( [Mart Completed], CALCULATE ( [Mart Completed], ALLSELECTED () ) )
+    // format: 0.0%
+
+Mart_MatchSummary[Mart Completed YTD] =
+    TOTALYTD ( [Mart Completed], Dim_Date[full_date] )
+    // format: #,0
+
+Mart_MatchSummary[Mart Completed PY] =
+    CALCULATE ( [Mart Completed], SAMEPERIODLASTYEAR ( Dim_Date[full_date] ) )
+    // format: #,0
+
+Mart_MatchSummary[Mart YoY %] =
+    DIVIDE ( [Mart Completed] - [Mart Completed PY], [Mart Completed PY] )
+    // format: +0.0%;-0.0%;0.0%
+
+// ===== Mart_TeamMonthly =====
+Mart_TeamMonthly[TM Matches] =
+    SUM ( Mart_TeamMonthly[matches] )
+    // format: #,0
+
+Mart_TeamMonthly[TM Wins] =
+    SUM ( Mart_TeamMonthly[wins] )
+    // format: #,0
+
+Mart_TeamMonthly[TM Losses] =
+    SUM ( Mart_TeamMonthly[losses] )
+    // format: #,0
+
+Mart_TeamMonthly[TM Win Rate] =
+    DIVIDE ( [TM Wins], [TM Matches] )
+    // format: 0.0%
+
+Mart_TeamMonthly[TM Win Rate (5+ matches)] =
+    IF ( [TM Matches] >= 5, [TM Win Rate] )
+    // format: 0.0%
+
+Mart_TeamMonthly[TM Matches (20+)] =
+    IF ( [TM Matches] >= 20, [TM Matches] )
+    // format: #,0
+
+Mart_TeamMonthly[TM Map Difference] =
+    SUM ( Mart_TeamMonthly[maps_won] ) - SUM ( Mart_TeamMonthly[maps_lost] )
+    // format: +#,0;-#,0;0
+
+Mart_TeamMonthly[TM Teams] =
+    DISTINCTCOUNT ( Mart_TeamMonthly[team_key] )
+    // format: #,0
+
+Mart_TeamMonthly[TM Team Win Rate] =
+    IF ( ISINSCOPE ( Dim_Team[team_name] ), [TM Win Rate (5+ matches)] )
+    // format: 0.0%
+
+// ===== Mart_HeadToHead =====
+Mart_HeadToHead[H2H Meetings] =
+    SUM ( Mart_HeadToHead[meetings] )
+    // format: #,0
+
+Mart_HeadToHead[H2H Wins] =
+    SUM ( Mart_HeadToHead[wins] )
+    // format: #,0
+
+Mart_HeadToHead[H2H Losses] =
+    SUM ( Mart_HeadToHead[losses] )
+    // format: #,0
+
+Mart_HeadToHead[H2H Win Rate] =
+    DIVIDE ( [H2H Wins], [H2H Meetings] )
+    // format: 0.0%
+
+// ===== Fact_MatchGame =====
+Fact_MatchGame[Games Played] =
+    CALCULATE ( COUNTROWS ( Fact_MatchGame ), Fact_MatchGame[is_finished] = 1 )
+    // format: #,0
+
+Fact_MatchGame[Avg Games per Match] =
+    DIVIDE ( [Games Played], CALCULATE ( DISTINCTCOUNT ( Fact_MatchGame[match_key] ), Fact_MatchGame[is_finished] = 1 ) )
+    // format: 0.00
+
+Fact_MatchGame[Avg Game Length (min)] =
+    CALCULATE ( AVERAGE ( Fact_MatchGame[length_minutes] ), Fact_MatchGame[is_finished] = 1 )
+    // format: #,0.0
+
+// ===== Fact_TeamMatch =====
+Fact_TeamMatch[Matches Played] =
+    COUNTROWS ( Fact_TeamMatch )
+    // format: #,0
+
+Fact_TeamMatch[Wins] =
+    SUM ( Fact_TeamMatch[is_win] )
+    // format: #,0
+
+Fact_TeamMatch[Losses] =
+    SUM ( Fact_TeamMatch[is_loss] )
+    // format: #,0
+
+Fact_TeamMatch[Team Draws] =
+    SUM ( Fact_TeamMatch[is_draw] )
+    // format: #,0
+
+Fact_TeamMatch[Win Rate] =
+    DIVIDE ( [Wins], [Matches Played] )
+    // format: 0.0%
+
+Fact_TeamMatch[Active Teams] =
+    DISTINCTCOUNT ( Fact_TeamMatch[team_key] )
+    // format: #,0
+
+Fact_TeamMatch[Map Difference] =
+    SUM ( Fact_TeamMatch[games_won] ) - SUM ( Fact_TeamMatch[games_lost] )
+    // format: +#,0;-#,0;0
+
+Fact_TeamMatch[Min Matches for Ranking] =
+    30
+    // format: #,0
+
+Fact_TeamMatch[Ranked Matches] =
+    IF ( [Matches Played] >= [Min Matches for Ranking], [Matches Played] )
+    // format: #,0
+
+Fact_TeamMatch[Ranked Wins] =
+    IF ( [Matches Played] >= [Min Matches for Ranking], [Wins] )
+    // format: #,0
+
+Fact_TeamMatch[Ranked Losses] =
+    IF ( [Matches Played] >= [Min Matches for Ranking], [Losses] )
+    // format: #,0
+
+Fact_TeamMatch[Ranked Draws] =
+    IF ( [Matches Played] >= [Min Matches for Ranking], [Team Draws] )
+    // format: #,0
+
+Fact_TeamMatch[Ranked Win Rate] =
+    IF ( [Matches Played] >= [Min Matches for Ranking], [Win Rate] )
+    // format: 0.0%
+
+Fact_TeamMatch[Ranked Map Difference] =
+    IF ( [Matches Played] >= [Min Matches for Ranking], [Map Difference] )
+    // format: +#,0;-#,0;0
+
+Fact_TeamMatch[Team Rank] =
+    IF ( NOT ISBLANK ( [Ranked Win Rate] ), RANKX ( FILTER ( ALLSELECTED ( Dim_Team ), [Matches Played] >= [Min Matches for Ranking] ), [Win Rate], , DESC, DENSE ) )
+    // format: #,0
+
+Fact_TeamMatch[Team1 Win Share] =
+    DIVIDE ( CALCULATE ( [Wins], Fact_TeamMatch[side] = "team1" ), CALCULATE ( [Wins] + [Losses], Fact_TeamMatch[side] = "team1" ) )
+    // format: 0.0%
+
+Fact_TeamMatch[Elite Win Rate] =
+    CALCULATE ( [Win Rate], Dim_Tournament[tier] IN { "S", "A" } )
+    // format: 0.0%
+
+// ===== Hierarchies =====
+// Dim_Date[Calendar]          : Year > Quarter > Month > Day
+// Dim_Tournament[Competition] : Tier > League > Series > Tournament
+// Dim_Tournament[Geography]   : Region > Country

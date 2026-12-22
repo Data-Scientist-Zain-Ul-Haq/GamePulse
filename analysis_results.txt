@@ -1,0 +1,209 @@
+============================================================
+RUNNING: 06_analysis_queries.sql
+============================================================
+   game      total_matches  completed  canceled  upcoming_or_running  draws  forfeits  cancel_rate_pct  draw_rate_pct  avg_duration_min  first_match  last_completed
+   --------  -------------  ---------  --------  -------------------  -----  --------  ---------------  -------------  ----------------  -----------  --------------
+   CS2       32237          29143      2882      211                  5      2548      9.0              0.0            110               2025-01-02   2026-12-14    
+   Dota 2    8378           7911       391       76                   162    289       4.7              2.0            141               2025-01-03   2026-12-14    
+   LoL       8282           8134       103       45                   20     64        1.3              0.2            103               2025-01-11   2026-12-13    
+   Valorant  6853           6707       118       28                   57     51        1.7              0.8            127               2025-01-09   2026-12-14    
+
+   year  cs2    dota2  lol   valorant  all_games
+   ----  -----  -----  ----  --------  ---------
+   2025  14304  4164   4208  3378      26054    
+   2026  14839  3747   3926  3329      25841    
+
+   year_month  cs2   dota2  lol  valorant  all_games
+   ----------  ----  -----  ---  --------  ---------
+   2025-01     1058  596    315  271       2240     
+   2025-02     1706  446    484  278       2914     
+   2025-03     1485  206    325  458       2474     
+   2025-04     1121  320    797  462       2700     
+   2025-05     1237  259    555  331       2382     
+   2025-06     681   403    216  220       1520     
+   2025-07     851   253    457  493       2054     
+   2025-08     1356  190    566  284       2396     
+   2025-09     1299  395    197  106       1997     
+   2025-10     1692  485    180  164       2521     
+   2025-11     1152  330    34   148       1664     
+   2025-12     666   281    82   163       1192     
+   2026-01     994   492    397  384       2267     
+   2026-02     1677  352    422  373       2824     
+   2026-03     1721  285    263  278       2547     
+   2026-04     1449  401    601  436       2887     
+   2026-05     1414  322    518  413       2667     
+   2026-06     729   350    182  207       1468     
+   2026-07     822   217    489  290       1818     
+   2026-08     1405  210    549  222       2386     
+   2026-09     1477  254    349  119       2199     
+   2026-10     1538  341    131  107       2117     
+   2026-11     1180  377    14   352       1923     
+   2026-12     433   146    11   148       738      
+
+   game  tournament_name  league_name            tier  matches
+   ----  ---------------  ---------------------  ----  -------
+   CS2   Regular Season   ESEA                   D     441    
+   CS2   Regular Season   ESEA                   D     433    
+   CS2   Group Stage      ESEA                   D     432    
+   CS2   Regular Season   ESEA                   D     416    
+   CS2   Regular Season   ESEA                   D     416    
+   CS2   Regular Season   ESEA                   D     400    
+   CS2   Regular Season   ESEA                   D     379    
+   CS2   Regular Season   ESEA                   D     355    
+   CS2   Regular Season   ESEA                   D     330    
+   CS2   Regular Season   ESL Challenger League  D     240    
+
+   tier  cs2    dota2  lol   valorant  all_games
+   ----  -----  -----  ----  --------  ---------
+   S     885    828    198   188       2099     
+   A     1087   1204   1837  545       4673     
+   B     1051   345    359   820       2575     
+   C     8371   2383   3005  2337      16096    
+   D     20843  3618   2883  2963      30307    
+
+   game      match_format  matches  share_pct
+   --------  ------------  -------  ---------
+   CS2       Best of 3     22704    77.9     
+   CS2       Best of 1     6235     21.4     
+   CS2       Best of 5     204      0.7      
+   Dota 2    Best of 3     6390     80.8     
+   Dota 2    Best of 1     808      10.2     
+   Dota 2    Best of 2     495      6.3      
+   Dota 2    Best of 5     218      2.8      
+   LoL       Best of 3     4000     49.2     
+   LoL       Best of 1     2674     32.9     
+   LoL       Best of 5     1371     16.9     
+   LoL       Best of 2     89       1.1      
+   Valorant  Best of 3     5708     85.1     
+   Valorant  Best of 1     471      7.0      
+   Valorant  Best of 5     410      6.1      
+   Valorant  Best of 2     118      1.8      
+
+   game      games_played  avg_games_per_match  avg_game_length_min
+   --------  ------------  -------------------  -------------------
+   CS2       61597         2.11                 44.0               
+   Dota 2    17955         2.27                 39.5               
+   LoL       17619         2.17                 32.1               
+   Valorant  15958         2.38                 46.2               
+
+   game      rank_no  team_name            matches  wins  losses  draws  win_rate_pct  map_difference
+   --------  -------  -------------------  -------  ----  ------  -----  ------------  --------------
+   CS2       1        Vitality             160      128   32      0      80.0          178           
+   CS2       2        THUNDER dOWNUNDER    67       52    15      0      77.6          61            
+   CS2       3        TDK                  77       57    20      0      74.0          71            
+   CS2       4        Spirit               145      107   38      0      73.8          124           
+   CS2       5        TTG Esports          30       22    8       0      73.3          20            
+   Dota 2    1        Xipto Esports        49       34    15      0      69.4          34            
+   Dota 2    2        Night Pulse          39       27    12      0      69.2          23            
+   Dota 2    3        Direborn             63       43    20      0      68.3          41            
+   Dota 2    4        GLYPH                52       35    17      0      67.3          36            
+   Dota 2    5        Most Wanted          63       42    21      0      66.7          42            
+   LoL       1        Geekay               46       40    6       0      87.0          64            
+   LoL       2        Frites Esports Club  47       39    8       0      83.0          55            
+   LoL       3        Los Ratones          62       48    14      0      77.4          65            
+   LoL       4        Partizan Sangal      56       43    13      0      76.8          53            
+   LoL       5        Gen.G                123      94    29      0      76.4          126           
+   Valorant  1        E-Xolos LAZER        31       28    3       0      90.3          46            
+   Valorant  2        Akave Esports Black  43       37    6       0      86.0          61            
+   Valorant  3        BBL PCIFIC           58       48    10      0      82.8          57            
+   Valorant  4        Gentle Mates GC      41       33    8       0      80.5          42            
+   Valorant  5        Enterprise Esports   95       75    20      0      78.9          94            
+
+   game      rank_no  team_name            wins  matches
+   --------  -------  -------------------  ----  -------
+   CS2       1        K27                  209   312    
+   CS2       2        GenOne               203   358    
+   CS2       3        Nuclear TigeRES      190   299    
+   CS2       4        FORZE Reload         189   343    
+   CS2       5        Fire Flux Esports    178   307    
+   Dota 2    1        Zero Tenacity        197   365    
+   Dota 2    2        Team Spirit          164   258    
+   Dota 2    3        PARIVISION           163   251    
+   Dota 2    4        Team Liquid          160   288    
+   Dota 2    5        Aurora               156   272    
+   LoL       1        Bilibili Gaming      103   143    
+   LoL       2        Gen.G                94    123    
+   LoL       3        T1                   94    141    
+   LoL       4        Hanwha Life Esports  89    129    
+   LoL       5        T1 Academy           86    113    
+   Valorant  1        Enterprise Esports   75    95     
+   Valorant  2        CGN Esports          75    100    
+   Valorant  3        G2 Esports           69    104    
+   Valorant  4        Eternal Fire         67    110    
+   Valorant  5        Paper Rex            65    95     
+
+   game    team_a                   team_b               meetings  team_a_wins  team_b_wins
+   ------  -----------------------  -------------------  --------  -----------  -----------
+   Dota 2  Yangon Galacticos        Ivory                35        15           20         
+   Dota 2  Team Spirit              PARIVISION           24        15           7          
+   Dota 2  InterActive Philippines  Ivory                23        5            17         
+   LoL     Gen.G                    Hanwha Life Esports  23        16           7          
+   Dota 2  Ivory                    Carstensz            22        18           4          
+   Dota 2  Team Liquid              PARIVISION           22        8            11         
+   Dota 2  Team Spirit              Team Falcons         22        7            14         
+   Dota 2  Team Liquid              Team Falcons         21        8            13         
+   CS2     The Huns Esports         Chinggis Warriors    21        14           7          
+   Dota 2  Team Falcons             Tundra Esports       21        10           10         
+
+   game      decided_matches  team1_win_pct
+   --------  ---------------  -------------
+   CS2       29141            55.1         
+   Dota 2    7748             56.0         
+   LoL       8114             53.5         
+   Valorant  6650             54.3         
+
+   region   total_matches  completed  canceled  cancel_rate_pct  avg_duration_min  games_present
+   -------  -------------  ---------  --------  ---------------  ----------------  -------------
+   WEU      21548          20071      1372      6.4              106               4            
+   EEU      13541          12484      858       6.4              127               4            
+   ASIA     8113           7740       333       4.1              124               4            
+   SA       5931           5487       430       7.3              121               4            
+   Unknown  5057           4694       360       7.1              107               4            
+   OCE      846            745        101       11.9             113               4            
+   ME       667            630        37        5.5              125               4            
+   AF       47             44         3         6.4              142               1            
+
+   weekday_name  completed_matches  share_pct
+   ------------  -----------------  ---------
+   Monday        6697               12.9     
+   Tuesday       7346               14.2     
+   Wednesday     8081               15.6     
+   Thursday      8212               15.8     
+   Friday        7627               14.7     
+   Saturday      7362               14.2     
+   Sunday        6570               12.7     
+
+   scheduled_at         game    team1                      team2                    tournament_name  match_format  status_group
+   -------------------  ------  -------------------------  -----------------------  ---------------  ------------  ------------
+   2026-12-15 08:00:00  Dota 2  7Hope eSports              Legends Gaming           Group Stage      Best of 3     Upcoming    
+   2026-12-15 09:00:00  CS2     Esport Academy Copenhagen  Bad Beavers              Group A          Best of 3     Upcoming    
+   2026-12-15 09:00:00  CS2     GenOne                     G2 Ares                  Playoffs         Best of 3     Upcoming    
+   2026-12-15 10:00:00  CS2     MARKandLARRY               TYLOO                    Playoffs         Best of 3     Upcoming    
+   2026-12-15 10:00:00  CS2     NEXVOID                    Avengers                 Playoffs         Best of 3     Upcoming    
+   2026-12-15 10:00:00  CS2     Ground Zero                ex-Alter Ego             Playoffs         Best of 3     Upcoming    
+   2026-12-15 10:00:00  CS2     BBL                        Aimclub Academy          Group D          Best of 1     Upcoming    
+   2026-12-15 10:00:00  Dota 2  Zero Tenacity              InterActive Philippines  Group B          Best of 3     Upcoming    
+   2026-12-15 11:00:00  Dota 2  MODUS                      Level UP                 Group Stage      Best of 3     Upcoming    
+   2026-12-15 11:30:00  CS2     NEXT                       TheChampionGG            Group A          Best of 3     Upcoming    
+   2026-12-15 11:30:00  CS2     Nice Try                   Drama eSports            Playoffs         Best of 3     Upcoming    
+   2026-12-15 11:45:00  CS2     Luminosity                 Monte                    Group H          Best of 1     Upcoming    
+   2026-12-15 13:00:00  Dota 2  CasinOK                    Zero Tenacity            Playoffs         Best of 3     Upcoming    
+   2026-12-15 13:00:00  Dota 2  Red John                   CasinOK                  Group B          Best of 3     Upcoming    
+   2026-12-15 13:30:00  CS2     Aimclub Academy            WBT                      Group D          Best of 1     Upcoming    
+
+   dq_flag                       matches_flagged
+   ----------------------------  ---------------
+   scores_ignored_not_completed  3433           
+   tbd_opponent                  170            
+   possible_duplicate            88             
+   missing_opponent              80             
+   winner_not_in_teams           1              
+
+   check_name                          problems
+   ----------------------------------  --------
+   Duplicate match_id                  0       
+   Winner is not one of the two teams  0       
+   Canceled match with a score         0       
+
+06_analysis_queries.sql finished OK
+

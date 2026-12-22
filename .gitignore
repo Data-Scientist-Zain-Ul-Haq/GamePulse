@@ -1,0 +1,13 @@
+.env
+venv/
+__pycache__/
+Data/
+
+# Office and Power BI temporary files
+~$*
+.pbi/
+
+# personal study notes and a duplicate deck, not part of the project
+Documentation/GamePulse_Presentation_Prep.pdf
+Documentation/GamePulse_Viva_Prep.pdf
+Presentations/GamePulse Presentation Final.pptx

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "GamePulse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "93783d4e-1eed-4cd2-beb5-82b83ceaba69"
+  }
+}

@@ -1,0 +1,23 @@
+============================================================
+RUNNING: 08_overdue_upcoming.sql
+============================================================
+   game_name       overdue  truly_upcoming  oldest_scheduled   
+   --------------  -------  --------------  -------------------
+   Counter-Strike  1        211             2026-11-22 18:00:00
+   Dota 2          0        76              2026-12-15 08:00:00
+   LoL             0        45              2027-01-15 16:00:00
+   Valorant        0        28              2026-12-15 15:00:00
+
+   scheduled_at         game_name       team1       team2        days_overdue
+   -------------------  --------------  ----------  -----------  ------------
+   2026-11-22 18:00:00  Counter-Strike  LPH Gaming  los kogutos  21          
+
+   status_group  matches
+   ------------  -------
+   Completed     51895  
+   Canceled      3494   
+   Upcoming      360    
+   Overdue       1      
+
+08_overdue_upcoming.sql finished OK
+

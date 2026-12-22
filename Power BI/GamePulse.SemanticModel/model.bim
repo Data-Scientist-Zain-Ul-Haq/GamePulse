@@ -1,0 +1,2052 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Dim_Game",
+        "lineageTag": "634aa778-77d2-4147-b4d6-4ec1395b9a0f",
+        "columns": [
+          {
+            "name": "game_key",
+            "dataType": "int64",
+            "sourceColumn": "game_key",
+            "summarizeBy": "none",
+            "lineageTag": "8d87871c-c392-45b5-89dd-bf2b451f4366",
+            "isHidden": true
+          },
+          {
+            "name": "game_name",
+            "dataType": "string",
+            "sourceColumn": "game_name",
+            "summarizeBy": "none",
+            "lineageTag": "cabc896f-b8cd-4635-9ae9-f09dbbe10752"
+          },
+          {
+            "name": "game_short",
+            "dataType": "string",
+            "sourceColumn": "game_short",
+            "summarizeBy": "none",
+            "lineageTag": "85fa362c-ebb9-4805-b521-8aa0dcb1427d"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Game",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"rpt\",Item=\"Dim_Game\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_League",
+        "lineageTag": "af60e592-f1fa-4cac-b1ab-c1db274fcaa5",
+        "columns": [
+          {
+            "name": "league_key",
+            "dataType": "int64",
+            "sourceColumn": "league_key",
+            "summarizeBy": "none",
+            "lineageTag": "038415cb-7c17-410b-a31a-2444b979e8d5",
+            "isHidden": true
+          },
+          {
+            "name": "league_name",
+            "dataType": "string",
+            "sourceColumn": "league_name",
+            "summarizeBy": "none",
+            "lineageTag": "b90db9b2-4012-4edd-86d5-32320b411589"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_League",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"rpt\",Item=\"Dim_League\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Series",
+        "lineageTag": "55b4b00d-53b1-4bc3-a5ea-342b0afe069a",
+        "columns": [
+          {
+            "name": "series_key",
+            "dataType": "int64",
+            "sourceColumn": "series_key",
+            "summarizeBy": "none",
+            "lineageTag": "3992584c-4cee-4f3c-bd25-ca2cf75ee36f",
+            "isHidden": true
+          },
+          {
+            "name": "series_name",
+            "dataType": "string",
+            "sourceColumn": "series_name",
+            "summarizeBy": "none",
+            "lineageTag": "a0ad250a-f17f-49f9-b116-2fa3d3a826df"
+          },
+          {
+            "name": "series_year",
+            "dataType": "int64",
+            "sourceColumn": "series_year",
+            "summarizeBy": "none",
+            "lineageTag": "9e3fee47-1a07-4657-b00d-b7a2fc454eff"
+          },
+          {
+            "name": "series_season",
+            "dataType": "string",
+            "sourceColumn": "series_season",
+            "summarizeBy": "none",
+            "lineageTag": "07948254-db9b-4a1f-b22d-a561deeb12f7"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Series",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"rpt\",Item=\"Dim_Series\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Tournament",
+        "lineageTag": "7600f397-cd6b-4333-b3fa-aaa2a326e17b",
+        "columns": [
+          {
+            "name": "tournament_key",
+            "dataType": "int64",
+            "sourceColumn": "tournament_key",
+            "summarizeBy": "none",
+            "lineageTag": "96e3636e-01f9-4f55-b62f-664283be326e",
+            "isHidden": true
+          },
+          {
+            "name": "tournament_name",
+            "dataType": "string",
+            "sourceColumn": "tournament_name",
+            "summarizeBy": "none",
+            "lineageTag": "49b20edb-8a8e-449b-b034-9b840fbc7cee"
+          },
+          {
+            "name": "tournament_full_name",
+            "dataType": "string",
+            "sourceColumn": "tournament_full_name",
+            "summarizeBy": "none",
+            "lineageTag": "1e393672-3143-40fe-9699-be11e5c1b71b"
+          },
+          {
+            "name": "league_name",
+            "dataType": "string",
+            "sourceColumn": "league_name",
+            "summarizeBy": "none",
+            "lineageTag": "a5370962-6812-45b5-9f42-ec47930cd128"
+          },
+          {
+            "name": "series_name",
+            "dataType": "string",
+            "sourceColumn": "series_name",
+            "summarizeBy": "none",
+            "lineageTag": "7d551e93-dc84-412e-9056-38f279cef5ad"
+          },
+          {
+            "name": "tournament_type",
+            "dataType": "string",
+            "sourceColumn": "tournament_type",
+            "summarizeBy": "none",
+            "lineageTag": "82f2cb83-cff2-4c7c-a58d-42a4afd91133"
+          },
+          {
+            "name": "tier",
+            "dataType": "string",
+            "sourceColumn": "tier",
+            "summarizeBy": "none",
+            "lineageTag": "0fe894e0-7c11-4a12-92c7-821b69cd850f",
+            "sortByColumn": "tier_sort"
+          },
+          {
+            "name": "tier_sort",
+            "dataType": "int64",
+            "sourceColumn": "tier_sort",
+            "summarizeBy": "none",
+            "lineageTag": "9700dc42-2c80-42fa-9c4f-b9f3bd82c244",
+            "isHidden": true
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none",
+            "lineageTag": "71a7643f-0d61-4b12-88ed-b6a5c51e7b68"
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "summarizeBy": "none",
+            "lineageTag": "429f4dd6-3f5c-434b-813d-0c0317322746"
+          },
+          {
+            "name": "prizepool",
+            "dataType": "string",
+            "sourceColumn": "prizepool",
+            "summarizeBy": "none",
+            "lineageTag": "c530a0e2-f85a-40ae-83fa-bbf02895f9fa"
+          },
+          {
+            "name": "has_bracket",
+            "dataType": "boolean",
+            "sourceColumn": "has_bracket",
+            "summarizeBy": "none",
+            "lineageTag": "1e6e9d43-ffa2-46c7-9b93-f41dce42e6b4"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Tournament",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"rpt\",Item=\"Dim_Tournament\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Competition",
+            "lineageTag": "c429e8ae-ef50-442a-a0d0-422909822f1f",
+            "levels": [
+              {
+                "name": "Tier",
+                "ordinal": 0,
+                "column": "tier",
+                "lineageTag": "7631d27c-223d-471c-991c-0b7f6f1ed4c6"
+              },
+              {
+                "name": "League",
+                "ordinal": 1,
+                "column": "league_name",
+                "lineageTag": "1611259c-d991-411b-b985-f8e7bdac8ff0"
+              },
+              {
+                "name": "Series",
+                "ordinal": 2,
+                "column": "series_name",
+                "lineageTag": "bf8c4621-c55d-4485-86cb-67f06137dd94"
+              },
+              {
+                "name": "Tournament",
+                "ordinal": 3,
+                "column": "tournament_name",
+                "lineageTag": "e25533ad-5509-46a7-86fe-fda42587a510"
+              }
+            ]
+          },
+          {
+            "name": "Geography",
+            "lineageTag": "3bd76a60-ded3-4166-92a7-3683d76f6cba",
+            "levels": [
+              {
+                "name": "Region",
+                "ordinal": 0,
+                "column": "region",
+                "lineageTag": "9fbca08d-9506-4559-8bb3-65a2a301aade"
+              },
+              {
+                "name": "Country",
+                "ordinal": 1,
+                "column": "country",
+                "lineageTag": "d314b5f0-f227-4a4c-8de6-d713ee7ed344"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dim_Date",
+        "lineageTag": "1d895249-a716-4fb2-9170-5c900a9d1931",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "lineageTag": "a588e597-143b-4c0a-993e-851a1c1985b2",
+            "isHidden": true
+          },
+          {
+            "name": "full_date",
+            "dataType": "dateTime",
+            "sourceColumn": "full_date",
+            "summarizeBy": "none",
+            "lineageTag": "10a0f5c2-d993-4a83-ba77-1bbf65327d85",
+            "formatString": "dd mmm yyyy",
+            "isKey": true
+          },
+          {
+            "name": "calendar_year",
+            "dataType": "int64",
+            "sourceColumn": "calendar_year",
+            "summarizeBy": "none",
+            "lineageTag": "bdfca816-d2d1-473a-8d23-2e4c1550fe2f"
+          },
+          {
+            "name": "calendar_quarter",
+            "dataType": "int64",
+            "sourceColumn": "calendar_quarter",
+            "summarizeBy": "none",
+            "lineageTag": "13006d52-d975-4d84-be70-c60e252ab1a8",
+            "isHidden": true
+          },
+          {
+            "name": "quarter_label",
+            "dataType": "string",
+            "sourceColumn": "quarter_label",
+            "summarizeBy": "none",
+            "lineageTag": "793d33d9-d45d-4b68-8b2a-7eeb65763156"
+          },
+          {
+            "name": "calendar_month",
+            "dataType": "int64",
+            "sourceColumn": "calendar_month",
+            "summarizeBy": "none",
+            "lineageTag": "a0ea3ca4-7370-4f15-8cf8-dea6faf41ed2",
+            "isHidden": true
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none",
+            "lineageTag": "d069a015-6358-4391-b5e6-92785d129cda",
+            "sortByColumn": "calendar_month"
+          },
+          {
+            "name": "month_short",
+            "dataType": "string",
+            "sourceColumn": "month_short",
+            "summarizeBy": "none",
+            "lineageTag": "b863cd7c-7ab8-41c2-9316-969e976dc780",
+            "sortByColumn": "calendar_month"
+          },
+          {
+            "name": "month_start",
+            "dataType": "dateTime",
+            "sourceColumn": "month_start",
+            "summarizeBy": "none",
+            "lineageTag": "0b04078c-914e-48b8-b919-7fee0e4e1c57",
+            "formatString": "mmm yyyy"
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month",
+            "summarizeBy": "none",
+            "lineageTag": "cdfc3929-1d2d-4fc1-b787-79819021241b",
+            "sortByColumn": "month_start"
+          },
+          {
+            "name": "weekday_name",
+            "dataType": "string",
+            "sourceColumn": "weekday_name",
+            "summarizeBy": "none",
+            "lineageTag": "9dff609d-c6cd-4db9-bf03-c7ee500323e1",
+            "sortByColumn": "weekday_number"
+          },
+          {
+            "name": "weekday_number",
+            "dataType": "int64",
+            "sourceColumn": "weekday_number",
+            "summarizeBy": "none",
+            "lineageTag": "b224c141-b987-4c7f-a5ed-c8ba60eb8dc2",
+            "isHidden": true
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend",
+            "summarizeBy": "none",
+            "lineageTag": "5c660b13-b588-400b-aaa5-09f441f5c07c",
+            "isHidden": true
+          },
+          {
+            "name": "is_future",
+            "dataType": "int64",
+            "sourceColumn": "is_future",
+            "summarizeBy": "none",
+            "lineageTag": "4a71b7f2-1b16-489f-98d2-bad226a8236c",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"rpt\",Item=\"Dim_Date\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time",
+        "hierarchies": [
+          {
+            "name": "Calendar",
+            "lineageTag": "3285d6de-e3d5-4be1-9b83-169286a01c38",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "calendar_year",
+                "lineageTag": "cba4e6fc-c0d1-40b7-88ab-e1d61d1f9da5"
+              },
+              {
+                "name": "Quarter",
+                "ordinal": 1,
+                "column": "quarter_label",
+                "lineageTag": "00a6e42b-7a23-4dbc-9323-dcd62a51b016"
+              },
+              {
+                "name": "Month",
+                "ordinal": 2,
+                "column": "month_short",
+                "lineageTag": "10540efe-9a2c-463c-8631-c3876df5e3c9"
+              },
+              {
+                "name": "Day",
+                "ordinal": 3,
+                "column": "full_date",
+                "lineageTag": "1ff85fce-b2a3-4d7e-9891-9dca4b6c6b8d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dim_Team",
+        "lineageTag": "7fa66f9a-cc3b-4ace-b168-47a0ddb56e3f",
+        "columns": [
+          {
+            "name": "team_key",
+            "dataType": "int64",
+            "sourceColumn": "team_key",
+            "summarizeBy": "none",
+            "lineageTag": "3d4f4af4-8e68-4c56-975e-a76a20ee18a7",
+            "isHidden": true
+          },
+          {
+            "name": "team_name",
+            "dataType": "string",
+            "sourceColumn": "team_name",
+            "summarizeBy": "none",
+            "lineageTag": "0f45b9df-ee56-4eff-a8da-1fce5d9aa0fe"
+          },
+          {
+            "name": "acronym",
+            "dataType": "string",
+            "sourceColumn": "acronym",
+            "summarizeBy": "none",
+            "lineageTag": "004aae95-2b31-44f4-8b8c-5eb01b1a24a9"
+          },
+          {
+            "name": "team_location",
+            "dataType": "string",
+            "sourceColumn": "team_location",
+            "summarizeBy": "none",
+            "lineageTag": "6d653679-a7eb-48cb-b4b7-2afebecf1205"
+          },
+          {
+            "name": "team_game",
+            "dataType": "string",
+            "sourceColumn": "team_game",
+            "summarizeBy": "none",
+            "lineageTag": "852be3b1-80fc-457d-aad9-e8b6e8749b13"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Team",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"rpt\",Item=\"Dim_Team\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Opponent",
+        "lineageTag": "eace1caa-ada2-4f90-a702-32ab4e4a4b2f",
+        "columns": [
+          {
+            "name": "opponent_team_key",
+            "dataType": "int64",
+            "sourceColumn": "opponent_team_key",
+            "summarizeBy": "none",
+            "lineageTag": "33aef03b-8f21-4e2d-ba7c-f7ba02611878",
+            "isHidden": true
+          },
+          {
+            "name": "opponent_name",
+            "dataType": "string",
+            "sourceColumn": "opponent_name",
+            "summarizeBy": "none",
+            "lineageTag": "540fbd13-acfa-4085-9789-61c143acbbee"
+          },
+          {
+            "name": "opponent_acronym",
+            "dataType": "string",
+            "sourceColumn": "opponent_acronym",
+            "summarizeBy": "none",
+            "lineageTag": "b690262c-6ea4-489c-a6e1-5593e3861e80"
+          },
+          {
+            "name": "opponent_location",
+            "dataType": "string",
+            "sourceColumn": "opponent_location",
+            "summarizeBy": "none",
+            "lineageTag": "193377f4-3ed5-4667-aeab-36f19852eefb"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Opponent",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"rpt\",Item=\"Dim_Opponent\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fact_Match",
+        "lineageTag": "f7717ffe-2828-4866-85a5-cbb4607bc968",
+        "columns": [
+          {
+            "name": "match_key",
+            "dataType": "int64",
+            "sourceColumn": "match_key",
+            "summarizeBy": "none",
+            "lineageTag": "d01e91ea-716e-4dbf-b037-91b66809efe2",
+            "isHidden": true
+          },
+          {
+            "name": "match_id",
+            "dataType": "int64",
+            "sourceColumn": "match_id",
+            "summarizeBy": "none",
+            "lineageTag": "58300fa6-f730-4625-a95d-e62ee81ab599",
+            "isHidden": true
+          },
+          {
+            "name": "game_key",
+            "dataType": "int64",
+            "sourceColumn": "game_key",
+            "summarizeBy": "none",
+            "lineageTag": "9e662760-48b9-4409-b953-abd57db5ca37",
+            "isHidden": true
+          },
+          {
+            "name": "league_key",
+            "dataType": "int64",
+            "sourceColumn": "league_key",
+            "summarizeBy": "none",
+            "lineageTag": "bf3c564c-2d45-46b5-a8d8-a3120ff051bf",
+            "isHidden": true
+          },
+          {
+            "name": "series_key",
+            "dataType": "int64",
+            "sourceColumn": "series_key",
+            "summarizeBy": "none",
+            "lineageTag": "c99043de-b586-4e87-a878-8eb6a4536220",
+            "isHidden": true
+          },
+          {
+            "name": "tournament_key",
+            "dataType": "int64",
+            "sourceColumn": "tournament_key",
+            "summarizeBy": "none",
+            "lineageTag": "ac41cea4-537e-4aa6-a007-a11ce5c78779",
+            "isHidden": true
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "lineageTag": "50260d01-a71d-407c-b29e-4731267f1c83",
+            "isHidden": true
+          },
+          {
+            "name": "team1_name",
+            "dataType": "string",
+            "sourceColumn": "team1_name",
+            "summarizeBy": "none",
+            "lineageTag": "6a0112a7-286d-4dc6-8e62-b9f361f2bd0d"
+          },
+          {
+            "name": "team2_name",
+            "dataType": "string",
+            "sourceColumn": "team2_name",
+            "summarizeBy": "none",
+            "lineageTag": "4e47c38c-7d64-4da3-baa0-a6be7ddfbcd1"
+          },
+          {
+            "name": "winner_name",
+            "dataType": "string",
+            "sourceColumn": "winner_name",
+            "summarizeBy": "none",
+            "lineageTag": "b949997d-a303-42f7-b4f4-738eb9290db3"
+          },
+          {
+            "name": "team1_score",
+            "dataType": "int64",
+            "sourceColumn": "team1_score",
+            "summarizeBy": "none",
+            "lineageTag": "b74787ed-df9a-4e81-acfa-066eebb826da",
+            "isHidden": true
+          },
+          {
+            "name": "team2_score",
+            "dataType": "int64",
+            "sourceColumn": "team2_score",
+            "summarizeBy": "none",
+            "lineageTag": "84e531f3-49c6-443d-ab12-f4f98c41c2cd",
+            "isHidden": true
+          },
+          {
+            "name": "score_text",
+            "dataType": "string",
+            "sourceColumn": "score_text",
+            "summarizeBy": "none",
+            "lineageTag": "ea5ed2a9-b616-473f-9a95-d899a4122a6c"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none",
+            "lineageTag": "3ea02504-f546-4310-8d25-02783810d911",
+            "isHidden": true
+          },
+          {
+            "name": "status_group",
+            "dataType": "string",
+            "sourceColumn": "status_group",
+            "summarizeBy": "none",
+            "lineageTag": "5cba8506-bc4c-42e3-b367-13816af8822a"
+          },
+          {
+            "name": "number_of_games",
+            "dataType": "int64",
+            "sourceColumn": "number_of_games",
+            "summarizeBy": "none",
+            "lineageTag": "4114bcae-3352-4715-8156-961ed2ada30d",
+            "isHidden": true
+          },
+          {
+            "name": "match_format",
+            "dataType": "string",
+            "sourceColumn": "match_format",
+            "summarizeBy": "none",
+            "lineageTag": "e063bc45-09e9-4c11-91ab-2c6991c1d436"
+          },
+          {
+            "name": "scheduled_at",
+            "dataType": "dateTime",
+            "sourceColumn": "scheduled_at",
+            "summarizeBy": "none",
+            "lineageTag": "03525a63-fe65-44df-a334-1b0457644760",
+            "formatString": "dd mmm yyyy hh:nn"
+          },
+          {
+            "name": "begin_at",
+            "dataType": "dateTime",
+            "sourceColumn": "begin_at",
+            "summarizeBy": "none",
+            "lineageTag": "b9e7aed1-385c-4730-b072-ee83dfd262c8",
+            "isHidden": true
+          },
+          {
+            "name": "duration_minutes",
+            "dataType": "int64",
+            "sourceColumn": "duration_minutes",
+            "summarizeBy": "none",
+            "lineageTag": "6dd6bb5a-550b-4615-962f-83751b033965",
+            "isHidden": true
+          },
+          {
+            "name": "is_completed",
+            "dataType": "int64",
+            "sourceColumn": "is_completed",
+            "summarizeBy": "none",
+            "lineageTag": "c9dca4f2-f62f-4ff3-9808-2a04270b8029",
+            "isHidden": true
+          },
+          {
+            "name": "is_draw",
+            "dataType": "int64",
+            "sourceColumn": "is_draw",
+            "summarizeBy": "none",
+            "lineageTag": "500c2090-9576-4cc6-9665-db2a2fbec0e7",
+            "isHidden": true
+          },
+          {
+            "name": "is_forfeit",
+            "dataType": "int64",
+            "sourceColumn": "is_forfeit",
+            "summarizeBy": "none",
+            "lineageTag": "d36cbbd5-2d3b-4588-a74d-027f828a2e2a",
+            "isHidden": true
+          },
+          {
+            "name": "is_rescheduled",
+            "dataType": "int64",
+            "sourceColumn": "is_rescheduled",
+            "summarizeBy": "none",
+            "lineageTag": "2cfbf805-a8ce-4902-84a6-f157175836dc",
+            "isHidden": true
+          },
+          {
+            "name": "has_dq_flag",
+            "dataType": "int64",
+            "sourceColumn": "has_dq_flag",
+            "summarizeBy": "none",
+            "lineageTag": "218183d8-9fb5-4f58-8760-6d779c6721f1",
+            "isHidden": true
+          },
+          {
+            "name": "dq_flag",
+            "dataType": "string",
+            "sourceColumn": "dq_flag",
+            "summarizeBy": "none",
+            "lineageTag": "f026a73b-4b4b-4c74-b2e7-560b47273c41"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_Match",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"rpt\",Item=\"Fact_Match\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Matches",
+            "expression": "COUNTROWS ( Fact_Match )",
+            "formatString": "#,0",
+            "lineageTag": "8b293681-4e0e-443c-af4c-52f2be3754aa"
+          },
+          {
+            "name": "Completed Matches",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[is_completed] = 1 )",
+            "formatString": "#,0",
+            "lineageTag": "4c9e605f-87f9-47dd-9f17-5328a0b511c5"
+          },
+          {
+            "name": "Canceled Matches",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[status_group] = \"Canceled\" )",
+            "formatString": "#,0",
+            "lineageTag": "32fc431b-2ee5-46b2-9ceb-0845be00ded6"
+          },
+          {
+            "name": "Upcoming Matches",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[status_group] IN { \"Upcoming\", \"Running\" } )",
+            "formatString": "#,0",
+            "lineageTag": "3632420d-1a40-4048-8ccb-675c99497349"
+          },
+          {
+            "name": "Overdue Matches",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[status_group] = \"Overdue\" )",
+            "formatString": "#,0",
+            "lineageTag": "fcf7b4b3-0df2-4e18-bf01-1d89cffead84"
+          },
+          {
+            "name": "Cancel Rate",
+            "expression": "DIVIDE ( [Canceled Matches], [Completed Matches] + [Canceled Matches] )",
+            "formatString": "0.0%",
+            "lineageTag": "00b17c29-1139-4436-a53d-c63195e264e1"
+          },
+          {
+            "name": "Draws",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[is_draw] = 1 )",
+            "formatString": "#,0",
+            "lineageTag": "3100ee25-d5d4-4d76-ab78-2d3c322c8305"
+          },
+          {
+            "name": "Draw Rate",
+            "expression": "DIVIDE ( [Draws], [Completed Matches] )",
+            "formatString": "0.0%",
+            "lineageTag": "a669e15d-4df1-45ed-ad00-067433791658"
+          },
+          {
+            "name": "Forfeits",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[is_forfeit] = 1 )",
+            "formatString": "#,0",
+            "lineageTag": "803979ad-c137-483e-9aad-bd3bbdd7fae0"
+          },
+          {
+            "name": "Other Cancellations",
+            "expression": "[Canceled Matches] - [Forfeits]",
+            "formatString": "#,0",
+            "lineageTag": "5a2eeec5-3e7b-4657-b516-34cc10a35670"
+          },
+          {
+            "name": "Forfeit Share of Cancellations",
+            "expression": "DIVIDE ( [Forfeits], [Canceled Matches] )",
+            "formatString": "0.0%",
+            "lineageTag": "7acd361d-ddb6-479f-9b18-fc96aab7bc40"
+          },
+          {
+            "name": "Avg Match Duration (min)",
+            "expression": "CALCULATE ( AVERAGE ( Fact_Match[duration_minutes] ), Fact_Match[is_completed] = 1 )",
+            "formatString": "#,0",
+            "lineageTag": "655712c2-99b5-4881-996c-172dacaaee1c"
+          },
+          {
+            "name": "Tournaments",
+            "expression": "DISTINCTCOUNT ( Fact_Match[tournament_key] )",
+            "formatString": "#,0",
+            "lineageTag": "e342e4b8-6253-4955-bf28-a20d9c6f09d5"
+          },
+          {
+            "name": "Leagues",
+            "expression": "DISTINCTCOUNT ( Fact_Match[league_key] )",
+            "formatString": "#,0",
+            "lineageTag": "12116863-df39-4a4f-98cd-908d2747b4f0"
+          },
+          {
+            "name": "Series",
+            "expression": "DISTINCTCOUNT ( Fact_Match[series_key] )",
+            "formatString": "#,0",
+            "lineageTag": "808dd9ac-df84-43f2-9546-13a9e73a46d5"
+          },
+          {
+            "name": "Flagged Matches",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Match ), Fact_Match[has_dq_flag] = 1 )",
+            "formatString": "#,0",
+            "lineageTag": "f52830ac-8ce8-4945-aebb-06d5d61d03a6"
+          },
+          {
+            "name": "Flagged %",
+            "expression": "DIVIDE ( [Flagged Matches], [Total Matches] )",
+            "formatString": "0.0%",
+            "lineageTag": "80ec2452-a836-4ea7-b1ae-4c404019bfa5"
+          },
+          {
+            "name": "Clean Matches %",
+            "expression": "1 - [Flagged %]",
+            "formatString": "0.0%",
+            "lineageTag": "c44209ce-864f-4f35-98ac-2c77e75031a4"
+          },
+          {
+            "name": "Scores Removed (canceled 0-0)",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Match ), CONTAINSSTRING ( Fact_Match[dq_flag], \"scores_ignored\" ) )",
+            "formatString": "#,0",
+            "lineageTag": "cea83c8c-90d4-46b9-8570-f6ed793e2879"
+          },
+          {
+            "name": "TBD Opponent (future)",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Match ), CONTAINSSTRING ( Fact_Match[dq_flag], \"tbd_opponent\" ) )",
+            "formatString": "#,0",
+            "lineageTag": "628f7ba9-72ef-47f1-abf8-2fb16e1944c1"
+          },
+          {
+            "name": "Missing Opponent (past)",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Match ), CONTAINSSTRING ( Fact_Match[dq_flag], \"missing_opponent\" ) )",
+            "formatString": "#,0",
+            "lineageTag": "a2324d15-3367-4e07-933e-689d9e3bec38"
+          },
+          {
+            "name": "Possible Duplicates",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Match ), CONTAINSSTRING ( Fact_Match[dq_flag], \"possible_duplicate\" ) )",
+            "formatString": "#,0",
+            "lineageTag": "e8324e13-b8d4-4ebf-beea-eecbbb4e26cd"
+          },
+          {
+            "name": "Winner Not In Match",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_Match ), CONTAINSSTRING ( Fact_Match[dq_flag], \"winner_not_in_teams\" ) )",
+            "formatString": "#,0",
+            "lineageTag": "231181c5-d274-4530-bf42-603c1fea971b"
+          },
+          {
+            "name": "Completed 2025 (to 14 Dec)",
+            "expression": "CALCULATE ( [Completed Matches], REMOVEFILTERS ( Dim_Date ), DATESBETWEEN ( Dim_Date[full_date], DATE ( 2025, 1, 1 ), DATE ( 2025, 12, 14 ) ) )",
+            "formatString": "#,0",
+            "lineageTag": "afe9febe-04c3-4722-9578-555dd68431ca"
+          },
+          {
+            "name": "Completed 2026 (to 14 Dec)",
+            "expression": "CALCULATE ( [Completed Matches], REMOVEFILTERS ( Dim_Date ), DATESBETWEEN ( Dim_Date[full_date], DATE ( 2026, 1, 1 ), DATE ( 2026, 12, 14 ) ) )",
+            "formatString": "#,0",
+            "lineageTag": "ad9a1b23-68f6-4106-9618-f64bb131274a"
+          },
+          {
+            "name": "2026 vs 2025 %",
+            "expression": "DIVIDE ( [Completed 2026 (to 14 Dec)] - [Completed 2025 (to 14 Dec)], [Completed 2025 (to 14 Dec)] )",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "lineageTag": "796124ed-63cd-4297-b5fe-ec71a00babc3"
+          }
+        ]
+      },
+      {
+        "name": "Fact_TeamMatch",
+        "lineageTag": "8b34e6ba-751d-4312-af1d-0c9fa7fd65cd",
+        "columns": [
+          {
+            "name": "team_match_key",
+            "dataType": "int64",
+            "sourceColumn": "team_match_key",
+            "summarizeBy": "none",
+            "lineageTag": "61558875-ad92-4524-84b7-376647ed0720",
+            "isHidden": true
+          },
+          {
+            "name": "match_key",
+            "dataType": "int64",
+            "sourceColumn": "match_key",
+            "summarizeBy": "none",
+            "lineageTag": "19bbfed7-e46f-483e-b1c7-29ac98f17dff",
+            "isHidden": true
+          },
+          {
+            "name": "team_key",
+            "dataType": "int64",
+            "sourceColumn": "team_key",
+            "summarizeBy": "none",
+            "lineageTag": "e6b6568d-ec1e-4bad-9446-33fe758c1215",
+            "isHidden": true
+          },
+          {
+            "name": "opponent_team_key",
+            "dataType": "int64",
+            "sourceColumn": "opponent_team_key",
+            "summarizeBy": "none",
+            "lineageTag": "8a20d476-35d8-49f8-9301-0c0ac3364f34",
+            "isHidden": true
+          },
+          {
+            "name": "game_key",
+            "dataType": "int64",
+            "sourceColumn": "game_key",
+            "summarizeBy": "none",
+            "lineageTag": "f02957a0-3364-4fb6-a5ac-65b5239aac5e",
+            "isHidden": true
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "lineageTag": "705b6d14-2c79-4b6c-b408-b2d4b1b9bb00",
+            "isHidden": true
+          },
+          {
+            "name": "tournament_key",
+            "dataType": "int64",
+            "sourceColumn": "tournament_key",
+            "summarizeBy": "none",
+            "lineageTag": "d3e81d84-f804-49b5-9792-b6e11cacb743",
+            "isHidden": true
+          },
+          {
+            "name": "league_key",
+            "dataType": "int64",
+            "sourceColumn": "league_key",
+            "summarizeBy": "none",
+            "lineageTag": "f20c3dd5-d931-4e6b-8ef0-cd7e7ed985c9",
+            "isHidden": true
+          },
+          {
+            "name": "series_key",
+            "dataType": "int64",
+            "sourceColumn": "series_key",
+            "summarizeBy": "none",
+            "lineageTag": "ca12a4ad-d89e-452a-b902-bc98cbb60ec3",
+            "isHidden": true
+          },
+          {
+            "name": "side",
+            "dataType": "string",
+            "sourceColumn": "side",
+            "summarizeBy": "none",
+            "lineageTag": "4a1eaed2-d996-458b-98a5-b2d371a77360"
+          },
+          {
+            "name": "result",
+            "dataType": "string",
+            "sourceColumn": "result",
+            "summarizeBy": "none",
+            "lineageTag": "df75a3f8-5384-49c7-a713-f951f8b3bb18"
+          },
+          {
+            "name": "is_win",
+            "dataType": "int64",
+            "sourceColumn": "is_win",
+            "summarizeBy": "none",
+            "lineageTag": "a605bc4e-202a-462f-9032-67fbbd76baa4",
+            "isHidden": true
+          },
+          {
+            "name": "is_loss",
+            "dataType": "int64",
+            "sourceColumn": "is_loss",
+            "summarizeBy": "none",
+            "lineageTag": "8be41cfa-0e56-4457-a7f7-f570742a4018",
+            "isHidden": true
+          },
+          {
+            "name": "is_draw",
+            "dataType": "int64",
+            "sourceColumn": "is_draw",
+            "summarizeBy": "none",
+            "lineageTag": "6e13299d-4cb8-44b8-a7c8-a9a9eb6341cc",
+            "isHidden": true
+          },
+          {
+            "name": "is_forfeit",
+            "dataType": "int64",
+            "sourceColumn": "is_forfeit",
+            "summarizeBy": "none",
+            "lineageTag": "2e012901-f668-4c29-acc8-202ddebe219b",
+            "isHidden": true
+          },
+          {
+            "name": "games_won",
+            "dataType": "int64",
+            "sourceColumn": "games_won",
+            "summarizeBy": "none",
+            "lineageTag": "7e61bdf2-9d43-4f5c-810a-26c3acb9dbcc",
+            "isHidden": true
+          },
+          {
+            "name": "games_lost",
+            "dataType": "int64",
+            "sourceColumn": "games_lost",
+            "summarizeBy": "none",
+            "lineageTag": "6101b737-b67a-4229-8a44-9c84a4e706e1",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_TeamMatch",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"rpt\",Item=\"Fact_TeamMatch\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Matches Played",
+            "expression": "COUNTROWS ( Fact_TeamMatch )",
+            "formatString": "#,0",
+            "lineageTag": "459c0614-d8a8-41cc-bf52-ae424aa9e321"
+          },
+          {
+            "name": "Wins",
+            "expression": "SUM ( Fact_TeamMatch[is_win] )",
+            "formatString": "#,0",
+            "lineageTag": "8fd72fe8-2ea6-400d-9ca5-da138871d696"
+          },
+          {
+            "name": "Losses",
+            "expression": "SUM ( Fact_TeamMatch[is_loss] )",
+            "formatString": "#,0",
+            "lineageTag": "93f9a6bb-38c5-458b-8251-cf0abd899248"
+          },
+          {
+            "name": "Team Draws",
+            "expression": "SUM ( Fact_TeamMatch[is_draw] )",
+            "formatString": "#,0",
+            "lineageTag": "77b2889d-4eda-4331-b3dd-72faf9358d03"
+          },
+          {
+            "name": "Win Rate",
+            "expression": "DIVIDE ( [Wins], [Matches Played] )",
+            "formatString": "0.0%",
+            "lineageTag": "64416ce3-4d1f-40d0-a413-555a6b0ad8ef"
+          },
+          {
+            "name": "Active Teams",
+            "expression": "DISTINCTCOUNT ( Fact_TeamMatch[team_key] )",
+            "formatString": "#,0",
+            "lineageTag": "904df85d-5ea7-4e75-b091-9dbf68b77e13"
+          },
+          {
+            "name": "Map Difference",
+            "expression": "SUM ( Fact_TeamMatch[games_won] ) - SUM ( Fact_TeamMatch[games_lost] )",
+            "formatString": "+#,0;-#,0;0",
+            "lineageTag": "613fd05d-c830-446b-a297-b2993b59aced"
+          },
+          {
+            "name": "Min Matches for Ranking",
+            "expression": "30",
+            "formatString": "#,0",
+            "lineageTag": "8df49d08-3176-4649-9531-dbaea4fa2b46"
+          },
+          {
+            "name": "Ranked Matches",
+            "expression": "IF ( [Matches Played] >= [Min Matches for Ranking], [Matches Played] )",
+            "formatString": "#,0",
+            "lineageTag": "9e6014ee-542f-48ef-8bf9-4df7b1f1bbde"
+          },
+          {
+            "name": "Ranked Wins",
+            "expression": "IF ( [Matches Played] >= [Min Matches for Ranking], [Wins] )",
+            "formatString": "#,0",
+            "lineageTag": "0cdef1cf-1b03-4be9-b5d7-07414c11a5d7"
+          },
+          {
+            "name": "Ranked Losses",
+            "expression": "IF ( [Matches Played] >= [Min Matches for Ranking], [Losses] )",
+            "formatString": "#,0",
+            "lineageTag": "d7973df6-e1fa-45b1-8b20-5d665573b525"
+          },
+          {
+            "name": "Ranked Draws",
+            "expression": "IF ( [Matches Played] >= [Min Matches for Ranking], [Team Draws] )",
+            "formatString": "#,0",
+            "lineageTag": "ec0a4822-e321-4d93-99a7-9239ddcf8576"
+          },
+          {
+            "name": "Ranked Win Rate",
+            "expression": "IF ( [Matches Played] >= [Min Matches for Ranking], [Win Rate] )",
+            "formatString": "0.0%",
+            "lineageTag": "b0746303-bb0b-432d-a77a-87f4f7c59410"
+          },
+          {
+            "name": "Ranked Map Difference",
+            "expression": "IF ( [Matches Played] >= [Min Matches for Ranking], [Map Difference] )",
+            "formatString": "+#,0;-#,0;0",
+            "lineageTag": "263f29d8-75a5-438c-99ca-2eda4e5449e2"
+          },
+          {
+            "name": "Team Rank",
+            "expression": "IF ( NOT ISBLANK ( [Ranked Win Rate] ), RANKX ( FILTER ( ALLSELECTED ( Dim_Team ), [Matches Played] >= [Min Matches for Ranking] ), [Win Rate], , DESC, DENSE ) )",
+            "formatString": "#,0",
+            "lineageTag": "90e4380e-c12c-4ba8-b44b-953f022d93d6"
+          },
+          {
+            "name": "Team1 Win Share",
+            "expression": "DIVIDE ( CALCULATE ( [Wins], Fact_TeamMatch[side] = \"team1\" ), CALCULATE ( [Wins] + [Losses], Fact_TeamMatch[side] = \"team1\" ) )",
+            "formatString": "0.0%",
+            "lineageTag": "7834077d-2213-47e0-a087-d8490f931f55"
+          },
+          {
+            "name": "Elite Win Rate",
+            "expression": "CALCULATE ( [Win Rate], Dim_Tournament[tier] IN { \"S\", \"A\" } )",
+            "formatString": "0.0%",
+            "lineageTag": "b3e5dc13-ac26-4bb9-859e-47efce408d94"
+          }
+        ]
+      },
+      {
+        "name": "Fact_MatchGame",
+        "lineageTag": "0b5c64b3-5146-452d-879f-a40cd87fa3a9",
+        "columns": [
+          {
+            "name": "match_game_key",
+            "dataType": "int64",
+            "sourceColumn": "match_game_key",
+            "summarizeBy": "none",
+            "lineageTag": "81b346fa-3fa4-4457-a3e8-9f26647dd23f",
+            "isHidden": true
+          },
+          {
+            "name": "match_key",
+            "dataType": "int64",
+            "sourceColumn": "match_key",
+            "summarizeBy": "none",
+            "lineageTag": "bd1ec89e-9663-4983-87fc-60645f4c9917",
+            "isHidden": true
+          },
+          {
+            "name": "game_key",
+            "dataType": "int64",
+            "sourceColumn": "game_key",
+            "summarizeBy": "none",
+            "lineageTag": "8627defa-a1dc-4092-9e48-ecd75966d0db",
+            "isHidden": true
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "lineageTag": "e400a124-78a4-4b3e-ac66-8c00f54996af",
+            "isHidden": true
+          },
+          {
+            "name": "tournament_key",
+            "dataType": "int64",
+            "sourceColumn": "tournament_key",
+            "summarizeBy": "none",
+            "lineageTag": "4c2b9b7b-3afa-439a-a5bd-8031de880c2c",
+            "isHidden": true
+          },
+          {
+            "name": "league_key",
+            "dataType": "int64",
+            "sourceColumn": "league_key",
+            "summarizeBy": "none",
+            "lineageTag": "973c55f0-2c1d-4763-8c2f-6d55516fa259",
+            "isHidden": true
+          },
+          {
+            "name": "series_key",
+            "dataType": "int64",
+            "sourceColumn": "series_key",
+            "summarizeBy": "none",
+            "lineageTag": "c9330fd4-ca7b-4808-8351-81be9f5515dd",
+            "isHidden": true
+          },
+          {
+            "name": "game_number",
+            "dataType": "int64",
+            "sourceColumn": "game_number",
+            "summarizeBy": "none",
+            "lineageTag": "78cfd001-fc05-4c17-ac48-c0ab8032270e"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none",
+            "lineageTag": "94f428d5-baf5-4f02-bbc5-8863b19243cf",
+            "isHidden": true
+          },
+          {
+            "name": "length_minutes",
+            "dataType": "double",
+            "sourceColumn": "length_minutes",
+            "summarizeBy": "none",
+            "lineageTag": "2127d4ec-fa63-4223-9808-2f4f2b59e8c5",
+            "isHidden": true
+          },
+          {
+            "name": "is_finished",
+            "dataType": "int64",
+            "sourceColumn": "is_finished",
+            "summarizeBy": "none",
+            "lineageTag": "cb076235-ae95-4c95-aad9-25a9602ef2d0",
+            "isHidden": true
+          },
+          {
+            "name": "is_forfeit",
+            "dataType": "int64",
+            "sourceColumn": "is_forfeit",
+            "summarizeBy": "none",
+            "lineageTag": "de5e010d-b359-42b4-aebf-11d1c5271f76",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_MatchGame",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"rpt\",Item=\"Fact_MatchGame\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Games Played",
+            "expression": "CALCULATE ( COUNTROWS ( Fact_MatchGame ), Fact_MatchGame[is_finished] = 1 )",
+            "formatString": "#,0",
+            "lineageTag": "135bb5aa-5e99-4193-8aa6-396a06b7a658"
+          },
+          {
+            "name": "Avg Games per Match",
+            "expression": "DIVIDE ( [Games Played], CALCULATE ( DISTINCTCOUNT ( Fact_MatchGame[match_key] ), Fact_MatchGame[is_finished] = 1 ) )",
+            "formatString": "0.00",
+            "lineageTag": "6858c141-90f1-4fc6-8415-aba2e43146d6"
+          },
+          {
+            "name": "Avg Game Length (min)",
+            "expression": "CALCULATE ( AVERAGE ( Fact_MatchGame[length_minutes] ), Fact_MatchGame[is_finished] = 1 )",
+            "formatString": "#,0.0",
+            "lineageTag": "ef6a98ee-c26c-460e-96af-05e691f7635d"
+          }
+        ]
+      },
+      {
+        "name": "Mart_MatchSummary",
+        "lineageTag": "df3fe28d-d15d-446b-8c2a-f8e313be63c7",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "lineageTag": "27350de5-2e4e-4040-ab9d-8b234fc0f72b",
+            "isHidden": true
+          },
+          {
+            "name": "tournament_key",
+            "dataType": "int64",
+            "sourceColumn": "tournament_key",
+            "summarizeBy": "none",
+            "lineageTag": "b0f9cc65-df1b-487f-a9da-ce866896b914",
+            "isHidden": true
+          },
+          {
+            "name": "game_key",
+            "dataType": "int64",
+            "sourceColumn": "game_key",
+            "summarizeBy": "none",
+            "lineageTag": "6482a5ef-51dc-44e6-943c-d6ff39be1119",
+            "isHidden": true
+          },
+          {
+            "name": "league_key",
+            "dataType": "int64",
+            "sourceColumn": "league_key",
+            "summarizeBy": "none",
+            "lineageTag": "9d7a4f1a-e64d-4e2b-a190-27908b420321",
+            "isHidden": true
+          },
+          {
+            "name": "series_key",
+            "dataType": "int64",
+            "sourceColumn": "series_key",
+            "summarizeBy": "none",
+            "lineageTag": "e65af8f0-44b8-405f-93bd-1536870d1769",
+            "isHidden": true
+          },
+          {
+            "name": "total_matches",
+            "dataType": "int64",
+            "sourceColumn": "total_matches",
+            "summarizeBy": "none",
+            "lineageTag": "bb77ac75-3139-452a-ad14-782239c4d52e",
+            "isHidden": true
+          },
+          {
+            "name": "completed_matches",
+            "dataType": "int64",
+            "sourceColumn": "completed_matches",
+            "summarizeBy": "none",
+            "lineageTag": "ae89be21-ab4e-4f3d-9b04-d019fec1efed",
+            "isHidden": true
+          },
+          {
+            "name": "canceled_matches",
+            "dataType": "int64",
+            "sourceColumn": "canceled_matches",
+            "summarizeBy": "none",
+            "lineageTag": "149195f0-40ce-4ba1-b113-76c3c24c6dd6",
+            "isHidden": true
+          },
+          {
+            "name": "upcoming_matches",
+            "dataType": "int64",
+            "sourceColumn": "upcoming_matches",
+            "summarizeBy": "none",
+            "lineageTag": "3fbbaf7e-1659-44a4-abcc-23fdf734f77f",
+            "isHidden": true
+          },
+          {
+            "name": "draws",
+            "dataType": "int64",
+            "sourceColumn": "draws",
+            "summarizeBy": "none",
+            "lineageTag": "8bfa70e9-97df-4893-9785-1bf890398a11",
+            "isHidden": true
+          },
+          {
+            "name": "forfeits",
+            "dataType": "int64",
+            "sourceColumn": "forfeits",
+            "summarizeBy": "none",
+            "lineageTag": "9442b6de-7c3e-4e22-b2be-1a16431b86ba",
+            "isHidden": true
+          },
+          {
+            "name": "games_played",
+            "dataType": "int64",
+            "sourceColumn": "games_played",
+            "summarizeBy": "none",
+            "lineageTag": "377741c2-e350-45cb-98f6-6ffd99bb3502",
+            "isHidden": true
+          },
+          {
+            "name": "duration_sum_min",
+            "dataType": "int64",
+            "sourceColumn": "duration_sum_min",
+            "summarizeBy": "none",
+            "lineageTag": "cbff3a04-02b1-42d7-a481-0c10abae6beb",
+            "isHidden": true
+          },
+          {
+            "name": "duration_count",
+            "dataType": "int64",
+            "sourceColumn": "duration_count",
+            "summarizeBy": "none",
+            "lineageTag": "0af17821-9ab4-4d6f-b7fd-8e47373e979e",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Mart_MatchSummary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"mart_competition\",Item=\"Fact_MatchSummary\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Mart Matches",
+            "expression": "SUM ( Mart_MatchSummary[total_matches] )",
+            "formatString": "#,0",
+            "lineageTag": "e4ba9e3e-188c-4dec-845a-d2cfd7dd6378"
+          },
+          {
+            "name": "Mart Completed",
+            "expression": "SUM ( Mart_MatchSummary[completed_matches] )",
+            "formatString": "#,0",
+            "lineageTag": "8b3d0ae4-36b0-437f-8c20-77740cd3ddd6"
+          },
+          {
+            "name": "Mart Canceled",
+            "expression": "SUM ( Mart_MatchSummary[canceled_matches] )",
+            "formatString": "#,0",
+            "lineageTag": "c9b83295-09e8-49ed-ad39-d5fe8d1ac9e1"
+          },
+          {
+            "name": "Mart Cancel Rate",
+            "expression": "DIVIDE ( [Mart Canceled], [Mart Completed] + [Mart Canceled] )",
+            "formatString": "0.0%",
+            "lineageTag": "4c69ea47-8c11-4753-a27b-b528863972e1"
+          },
+          {
+            "name": "Mart Maps per Match",
+            "expression": "DIVIDE ( SUM ( Mart_MatchSummary[games_played] ), [Mart Completed] )",
+            "formatString": "0.00",
+            "lineageTag": "48886ec2-34bb-44e6-ad56-f0512475cbc9"
+          },
+          {
+            "name": "Mart Avg Duration (min)",
+            "expression": "DIVIDE ( SUM ( Mart_MatchSummary[duration_sum_min] ), SUM ( Mart_MatchSummary[duration_count] ) )",
+            "formatString": "#,0",
+            "lineageTag": "ae81c90c-947d-457c-a83d-5c42beb9e429"
+          },
+          {
+            "name": "Share of Parent (competition)",
+            "expression": "VAR CurrentValue = [Mart Completed] VAR ParentValue = SWITCH ( TRUE (), ISINSCOPE ( Dim_Tournament[tournament_name] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Tournament[tournament_name] ) ), ISINSCOPE ( Dim_Tournament[series_name] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Tournament[series_name], Dim_Tournament[tournament_name] ) ), ISINSCOPE ( Dim_Tournament[league_name] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Tournament[league_name], Dim_Tournament[series_name], Dim_Tournament[tournament_name] ) ), ISINSCOPE ( Dim_Tournament[tier] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Tournament[tier], Dim_Tournament[tier_sort], Dim_Tournament[league_name], Dim_Tournament[series_name], Dim_Tournament[tournament_name] ) ) ) RETURN DIVIDE ( CurrentValue, ParentValue )",
+            "formatString": "0.0%",
+            "lineageTag": "0da55b49-5d75-402f-8def-384eeb06d47c"
+          },
+          {
+            "name": "Share of Parent (period)",
+            "expression": "VAR CurrentValue = [Mart Completed] VAR ParentValue = SWITCH ( TRUE (), ISINSCOPE ( Dim_Date[full_date] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Date[full_date] ) ), ISINSCOPE ( Dim_Date[month_short] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Date[month_short], Dim_Date[calendar_month] ) ), ISINSCOPE ( Dim_Date[quarter_label] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Date[quarter_label], Dim_Date[month_short], Dim_Date[calendar_month] ) ), ISINSCOPE ( Dim_Date[calendar_year] ), CALCULATE ( [Mart Completed], REMOVEFILTERS ( Dim_Date ) ) ) RETURN DIVIDE ( CurrentValue, ParentValue )",
+            "formatString": "0.0%",
+            "lineageTag": "b9a8e65b-d03d-4936-8343-676dae7606d3"
+          },
+          {
+            "name": "Share of Grand Total",
+            "expression": "DIVIDE ( [Mart Completed], CALCULATE ( [Mart Completed], ALLSELECTED () ) )",
+            "formatString": "0.0%",
+            "lineageTag": "4658d3b4-6338-408d-b584-cd6e1fc87225"
+          },
+          {
+            "name": "Mart Completed YTD",
+            "expression": "TOTALYTD ( [Mart Completed], Dim_Date[full_date] )",
+            "formatString": "#,0",
+            "lineageTag": "ef82d59f-db3b-475a-b3b6-6697f4e263a6"
+          },
+          {
+            "name": "Mart Completed PY",
+            "expression": "CALCULATE ( [Mart Completed], SAMEPERIODLASTYEAR ( Dim_Date[full_date] ) )",
+            "formatString": "#,0",
+            "lineageTag": "4c8d3be3-01d4-4438-be5c-3aece5d2a9e5"
+          },
+          {
+            "name": "Mart YoY %",
+            "expression": "DIVIDE ( [Mart Completed] - [Mart Completed PY], [Mart Completed PY] )",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "lineageTag": "c907edd3-68e5-4635-8c0d-c8c7c6aa33a9"
+          }
+        ]
+      },
+      {
+        "name": "Mart_TeamMonthly",
+        "lineageTag": "baa2e3c2-a819-44eb-b3ec-7138c74b0f9a",
+        "columns": [
+          {
+            "name": "team_key",
+            "dataType": "int64",
+            "sourceColumn": "team_key",
+            "summarizeBy": "none",
+            "lineageTag": "e850b3e4-c53c-4895-9c3b-591b85465738",
+            "isHidden": true
+          },
+          {
+            "name": "game_key",
+            "dataType": "int64",
+            "sourceColumn": "game_key",
+            "summarizeBy": "none",
+            "lineageTag": "cfa07ce1-7bc1-4100-88de-5cfa0c5c9942",
+            "isHidden": true
+          },
+          {
+            "name": "month_key",
+            "dataType": "int64",
+            "sourceColumn": "month_key",
+            "summarizeBy": "none",
+            "lineageTag": "9d39fbb9-ecc1-4a0a-b097-4aaa20552a00",
+            "isHidden": true
+          },
+          {
+            "name": "tier",
+            "dataType": "string",
+            "sourceColumn": "tier",
+            "summarizeBy": "none",
+            "lineageTag": "9f7e45fe-7f18-40a3-beb4-5d4c4218dcc6"
+          },
+          {
+            "name": "matches",
+            "dataType": "int64",
+            "sourceColumn": "matches",
+            "summarizeBy": "none",
+            "lineageTag": "f486e2db-db46-44f0-a561-dcef9fd222bd",
+            "isHidden": true
+          },
+          {
+            "name": "wins",
+            "dataType": "int64",
+            "sourceColumn": "wins",
+            "summarizeBy": "none",
+            "lineageTag": "f7bbd5c6-7f8c-41a8-90f6-e7c3c552ebd8",
+            "isHidden": true
+          },
+          {
+            "name": "losses",
+            "dataType": "int64",
+            "sourceColumn": "losses",
+            "summarizeBy": "none",
+            "lineageTag": "d355476b-0450-4cac-8433-52f3c2c8fc36",
+            "isHidden": true
+          },
+          {
+            "name": "draws",
+            "dataType": "int64",
+            "sourceColumn": "draws",
+            "summarizeBy": "none",
+            "lineageTag": "890f51b3-4e1f-4c56-b228-b7055f5e54e6",
+            "isHidden": true
+          },
+          {
+            "name": "maps_won",
+            "dataType": "int64",
+            "sourceColumn": "maps_won",
+            "summarizeBy": "none",
+            "lineageTag": "498098a6-fd35-4457-8b23-fef32ac6470c",
+            "isHidden": true
+          },
+          {
+            "name": "maps_lost",
+            "dataType": "int64",
+            "sourceColumn": "maps_lost",
+            "summarizeBy": "none",
+            "lineageTag": "97424c5c-6ae2-4232-a1f3-eb29d3a6f01d",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Mart_TeamMonthly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"mart_team\",Item=\"Fact_TeamMonthly\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "TM Matches",
+            "expression": "SUM ( Mart_TeamMonthly[matches] )",
+            "formatString": "#,0",
+            "lineageTag": "0f56462b-082e-4c61-9577-6c45745a8673"
+          },
+          {
+            "name": "TM Wins",
+            "expression": "SUM ( Mart_TeamMonthly[wins] )",
+            "formatString": "#,0",
+            "lineageTag": "4c9bd7c3-3418-4224-8c1c-d0bd4d74d3c0"
+          },
+          {
+            "name": "TM Losses",
+            "expression": "SUM ( Mart_TeamMonthly[losses] )",
+            "formatString": "#,0",
+            "lineageTag": "a98ca4c3-5f6f-4119-b3e6-99968bc7b107"
+          },
+          {
+            "name": "TM Win Rate",
+            "expression": "DIVIDE ( [TM Wins], [TM Matches] )",
+            "formatString": "0.0%",
+            "lineageTag": "a365c1e5-d303-488e-ae73-8ab9565548e3"
+          },
+          {
+            "name": "TM Win Rate (5+ matches)",
+            "expression": "IF ( [TM Matches] >= 5, [TM Win Rate] )",
+            "formatString": "0.0%",
+            "lineageTag": "f9679f09-0e2a-4e8f-9f2e-163a8910d149"
+          },
+          {
+            "name": "TM Matches (20+)",
+            "expression": "IF ( [TM Matches] >= 20, [TM Matches] )",
+            "formatString": "#,0",
+            "lineageTag": "b8834099-aefa-4b48-91df-92d68de4d16e"
+          },
+          {
+            "name": "TM Map Difference",
+            "expression": "SUM ( Mart_TeamMonthly[maps_won] ) - SUM ( Mart_TeamMonthly[maps_lost] )",
+            "formatString": "+#,0;-#,0;0",
+            "lineageTag": "e85a81be-0d5a-4300-9d73-ab0e0d83d11f"
+          },
+          {
+            "name": "TM Teams",
+            "expression": "DISTINCTCOUNT ( Mart_TeamMonthly[team_key] )",
+            "formatString": "#,0",
+            "lineageTag": "932bac4c-759a-4c69-9c43-f8244c9cd791"
+          },
+          {
+            "name": "TM Team Win Rate",
+            "expression": "IF ( ISINSCOPE ( Dim_Team[team_name] ), [TM Win Rate (5+ matches)] )",
+            "formatString": "0.0%",
+            "lineageTag": "90e47824-96cb-4e4a-aee2-50fad7f2c755"
+          }
+        ]
+      },
+      {
+        "name": "Mart_HeadToHead",
+        "lineageTag": "6e0667c9-56a1-4e0d-98a3-9ebdc2e79279",
+        "columns": [
+          {
+            "name": "team_key",
+            "dataType": "int64",
+            "sourceColumn": "team_key",
+            "summarizeBy": "none",
+            "lineageTag": "2f33b082-6601-4b90-a072-2a0a33fa3fd2",
+            "isHidden": true
+          },
+          {
+            "name": "opponent_team_key",
+            "dataType": "int64",
+            "sourceColumn": "opponent_team_key",
+            "summarizeBy": "none",
+            "lineageTag": "5c4011cc-0295-44ee-896b-f767883b6582",
+            "isHidden": true
+          },
+          {
+            "name": "game_key",
+            "dataType": "int64",
+            "sourceColumn": "game_key",
+            "summarizeBy": "none",
+            "lineageTag": "a79e9397-94f9-400b-88d2-cadfea7c2313",
+            "isHidden": true
+          },
+          {
+            "name": "meetings",
+            "dataType": "int64",
+            "sourceColumn": "meetings",
+            "summarizeBy": "none",
+            "lineageTag": "b07a01f1-63d7-42ff-b5e3-a71e0f6ebd77",
+            "isHidden": true
+          },
+          {
+            "name": "wins",
+            "dataType": "int64",
+            "sourceColumn": "wins",
+            "summarizeBy": "none",
+            "lineageTag": "744aee5b-bfd4-496e-9da6-e6efe76e532c",
+            "isHidden": true
+          },
+          {
+            "name": "losses",
+            "dataType": "int64",
+            "sourceColumn": "losses",
+            "summarizeBy": "none",
+            "lineageTag": "3cbce9ac-7499-4b45-9236-00507d99fc0c",
+            "isHidden": true
+          },
+          {
+            "name": "draws",
+            "dataType": "int64",
+            "sourceColumn": "draws",
+            "summarizeBy": "none",
+            "lineageTag": "6d2a6b2c-135a-4160-a885-921879fdb9c6",
+            "isHidden": true
+          },
+          {
+            "name": "first_meeting_key",
+            "dataType": "int64",
+            "sourceColumn": "first_meeting_key",
+            "summarizeBy": "none",
+            "lineageTag": "0af15158-c06a-4030-b5a0-cb5331a474b9",
+            "isHidden": true
+          },
+          {
+            "name": "last_meeting_key",
+            "dataType": "int64",
+            "sourceColumn": "last_meeting_key",
+            "summarizeBy": "none",
+            "lineageTag": "3bd4c508-1079-45e5-877f-209375c1f4fe",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Mart_HeadToHead",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(\"ZAINPC\\SQLEXPRESS\", \"GamePulse\"),",
+                "    Data = Source{[Schema=\"mart_team\",Item=\"Fact_HeadToHead\"]}[Data]",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "H2H Meetings",
+            "expression": "SUM ( Mart_HeadToHead[meetings] )",
+            "formatString": "#,0",
+            "lineageTag": "edae60eb-7164-4269-ba97-3daf13dde5af"
+          },
+          {
+            "name": "H2H Wins",
+            "expression": "SUM ( Mart_HeadToHead[wins] )",
+            "formatString": "#,0",
+            "lineageTag": "34ec442c-b479-44ea-aea0-bd0e3996fafc"
+          },
+          {
+            "name": "H2H Losses",
+            "expression": "SUM ( Mart_HeadToHead[losses] )",
+            "formatString": "#,0",
+            "lineageTag": "328941ee-be6e-4b5e-88c9-9ba953b4880b"
+          },
+          {
+            "name": "H2H Win Rate",
+            "expression": "DIVIDE ( [H2H Wins], [H2H Meetings] )",
+            "formatString": "0.0%",
+            "lineageTag": "d82402bc-1e60-4ca2-a27a-6b4074a6efb2"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "104a3f29-224b-45a0-8ec8-a05c88e7a6a6",
+        "fromTable": "Fact_Match",
+        "fromColumn": "game_key",
+        "toTable": "Dim_Game",
+        "toColumn": "game_key"
+      },
+      {
+        "name": "41db74a3-0fed-43ba-8438-cf4d2fdd0515",
+        "fromTable": "Fact_Match",
+        "fromColumn": "date_key",
+        "toTable": "Dim_Date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "3744a05a-ef4b-47cd-8637-66c28cad7afb",
+        "fromTable": "Fact_Match",
+        "fromColumn": "tournament_key",
+        "toTable": "Dim_Tournament",
+        "toColumn": "tournament_key"
+      },
+      {
+        "name": "2f23865e-1e31-4d5c-b287-5e24f2f02a66",
+        "fromTable": "Fact_Match",
+        "fromColumn": "league_key",
+        "toTable": "Dim_League",
+        "toColumn": "league_key"
+      },
+      {
+        "name": "70518a6a-6d4b-453b-8f00-c68423607c12",
+        "fromTable": "Fact_Match",
+        "fromColumn": "series_key",
+        "toTable": "Dim_Series",
+        "toColumn": "series_key"
+      },
+      {
+        "name": "562bc313-7ac9-4460-a1f6-5c7c691ac1d3",
+        "fromTable": "Fact_TeamMatch",
+        "fromColumn": "game_key",
+        "toTable": "Dim_Game",
+        "toColumn": "game_key"
+      },
+      {
+        "name": "c8f2f8e0-c0ec-4a3e-ae0b-c59fb604843c",
+        "fromTable": "Fact_TeamMatch",
+        "fromColumn": "date_key",
+        "toTable": "Dim_Date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "204ff71d-d83a-4868-8017-bd6342c9621a",
+        "fromTable": "Fact_TeamMatch",
+        "fromColumn": "tournament_key",
+        "toTable": "Dim_Tournament",
+        "toColumn": "tournament_key"
+      },
+      {
+        "name": "757f8656-d3bb-4f44-a045-94b26bdeabcb",
+        "fromTable": "Fact_TeamMatch",
+        "fromColumn": "league_key",
+        "toTable": "Dim_League",
+        "toColumn": "league_key"
+      },
+      {
+        "name": "9ee48f54-ba62-4a03-ba5b-42ed57ed2de6",
+        "fromTable": "Fact_TeamMatch",
+        "fromColumn": "series_key",
+        "toTable": "Dim_Series",
+        "toColumn": "series_key"
+      },
+      {
+        "name": "02f9d13b-c3bd-49db-a73b-8a7874b995e3",
+        "fromTable": "Fact_MatchGame",
+        "fromColumn": "game_key",
+        "toTable": "Dim_Game",
+        "toColumn": "game_key"
+      },
+      {
+        "name": "ebc7311d-59ee-4df7-9e72-8c32f95ab11e",
+        "fromTable": "Fact_MatchGame",
+        "fromColumn": "date_key",
+        "toTable": "Dim_Date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "9d0d9c93-d74f-482a-bd54-4c225b914e83",
+        "fromTable": "Fact_MatchGame",
+        "fromColumn": "tournament_key",
+        "toTable": "Dim_Tournament",
+        "toColumn": "tournament_key"
+      },
+      {
+        "name": "c0289da3-dd9c-40e3-8957-ac35292fc8fc",
+        "fromTable": "Fact_MatchGame",
+        "fromColumn": "league_key",
+        "toTable": "Dim_League",
+        "toColumn": "league_key"
+      },
+      {
+        "name": "3813e291-49d1-4cc1-8435-7c4dd9a54d29",
+        "fromTable": "Fact_MatchGame",
+        "fromColumn": "series_key",
+        "toTable": "Dim_Series",
+        "toColumn": "series_key"
+      },
+      {
+        "name": "55107d3f-b3ce-42cd-990c-132a44bf41ad",
+        "fromTable": "Fact_TeamMatch",
+        "fromColumn": "team_key",
+        "toTable": "Dim_Team",
+        "toColumn": "team_key"
+      },
+      {
+        "name": "d65b1057-7763-422a-901b-074b2e244ce0",
+        "fromTable": "Fact_TeamMatch",
+        "fromColumn": "opponent_team_key",
+        "toTable": "Dim_Opponent",
+        "toColumn": "opponent_team_key"
+      },
+      {
+        "name": "1d1c4b50-6883-4873-80b3-bb139a7d2b20",
+        "fromTable": "Mart_MatchSummary",
+        "fromColumn": "date_key",
+        "toTable": "Dim_Date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "509ce947-2ec3-49b6-96f6-0e21dedcab5a",
+        "fromTable": "Mart_MatchSummary",
+        "fromColumn": "game_key",
+        "toTable": "Dim_Game",
+        "toColumn": "game_key"
+      },
+      {
+        "name": "9aa4063c-5a35-428d-af31-d8678aaea196",
+        "fromTable": "Mart_MatchSummary",
+        "fromColumn": "tournament_key",
+        "toTable": "Dim_Tournament",
+        "toColumn": "tournament_key"
+      },
+      {
+        "name": "bc42e233-e85e-4ff7-97be-207f41bb03a8",
+        "fromTable": "Mart_MatchSummary",
+        "fromColumn": "league_key",
+        "toTable": "Dim_League",
+        "toColumn": "league_key"
+      },
+      {
+        "name": "26bed0cc-677c-4804-ab3a-5c6c1c35ecc1",
+        "fromTable": "Mart_MatchSummary",
+        "fromColumn": "series_key",
+        "toTable": "Dim_Series",
+        "toColumn": "series_key"
+      },
+      {
+        "name": "b99c19b9-bd49-4105-a113-045a0e481b52",
+        "fromTable": "Mart_TeamMonthly",
+        "fromColumn": "team_key",
+        "toTable": "Dim_Team",
+        "toColumn": "team_key"
+      },
+      {
+        "name": "b294719f-d47e-4450-b7cf-8cb5f559b62b",
+        "fromTable": "Mart_TeamMonthly",
+        "fromColumn": "game_key",
+        "toTable": "Dim_Game",
+        "toColumn": "game_key"
+      },
+      {
+        "name": "a11ea4bf-ce15-4936-9dbc-9bb5722167bb",
+        "fromTable": "Mart_TeamMonthly",
+        "fromColumn": "month_key",
+        "toTable": "Dim_Date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "cf168d4c-f686-415b-b3cc-0c495959faee",
+        "fromTable": "Mart_HeadToHead",
+        "fromColumn": "team_key",
+        "toTable": "Dim_Team",
+        "toColumn": "team_key"
+      },
+      {
+        "name": "cb025626-4bfd-4cac-b061-f1f58d4b4bce",
+        "fromTable": "Mart_HeadToHead",
+        "fromColumn": "opponent_team_key",
+        "toTable": "Dim_Opponent",
+        "toColumn": "opponent_team_key"
+      },
+      {
+        "name": "a61467b6-fc10-40c7-9aaf-bcfb174b4b61",
+        "fromTable": "Mart_HeadToHead",
+        "fromColumn": "game_key",
+        "toTable": "Dim_Game",
+        "toColumn": "game_key"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Dim_Game\", \"Dim_League\", \"Dim_Series\", \"Dim_Tournament\", \"Dim_Date\", \"Dim_Team\", \"Dim_Opponent\", \"Fact_Match\", \"Fact_TeamMatch\", \"Fact_MatchGame\", \"Mart_MatchSummary\", \"Mart_TeamMonthly\", \"Mart_HeadToHead\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
